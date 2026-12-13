@@ -1,0 +1,115 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil privado, preferencias de estudio, avance de capítulos y última posición de lectura/audio del usuario autenticado.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "UID de Firebase Auth del propietario.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Nombre visible del usuario.",
+          "maxLength": 120
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "URL de la foto de perfil de Google (o cadena vacía).",
+          "maxLength": 500
+        },
+        "email": {
+          "type": "string",
+          "description": "Correo electrónico del usuario (PII privado).",
+          "format": "email",
+          "maxLength": 200
+        },
+        "preferencias": {
+          "type": "object",
+          "description": "Preferencias de audio y lectura del usuario (vozNombre, velocidad, leerGuiaAuto)."
+        },
+        "capitulosCompletados": {
+          "type": "array",
+          "description": "Lista acotada (máx. 20) de IDs de capítulos que el usuario ya leyó o escuchó completos."
+        },
+        "ultimoCapituloLeido": {
+          "type": "integer",
+          "description": "Índice del último capítulo abierto en modo lectura (0 a 20)."
+        },
+        "ultimaPosicionAudio": {
+          "type": "object",
+          "description": "Última posición guardada del reproductor de audio (capituloIndex y segmentoIndex)."
+        },
+        "creadoEn": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp de creación en servidor."
+        },
+        "actualizadoEn": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp de última actualización en servidor."
+        }
+      },
+      "required": ["uid", "displayName", "photoURL", "email", "preferencias", "creadoEn", "actualizadoEn"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Registro inmutable de un intento de cuestionario de 6 preguntas.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "UID de Firebase Auth del propietario.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "puntaje": {
+          "type": "integer",
+          "description": "Número de respuestas correctas (0 a 6)."
+        },
+        "total": {
+          "type": "integer",
+          "description": "Total de preguntas del intento (siempre 6)."
+        },
+        "origen": {
+          "type": "string",
+          "enum": ["gemini", "respaldo"],
+          "description": "Fuente que generó el cuestionario.",
+          "maxLength": 20
+        },
+        "preguntas": {
+          "type": "array",
+          "description": "Lista exacta de 6 textos de preguntas usadas en el intento para evitar repeticiones."
+        },
+        "capitulos": {
+          "type": "array",
+          "description": "Lista de capítulos evaluados en el intento (1 a 6 elementos)."
+        },
+        "creadoEn": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp de creación del intento en servidor."
+        }
+      },
+      "required": ["uid", "puntaje", "total", "origen", "preguntas", "capitulos", "creadoEn"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Documento privado del perfil, preferencias, avance de lectura y posición de audio de cada usuario."
+    },
+    "/users/{uid}/intentos/{intentoId}": {
+      "schema": {
+        "$ref": "#/entities/QuizAttempt"
+      },
+      "description": "Historial de intentos de cuestionario del usuario."
+    }
+  }
+}

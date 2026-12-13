@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 600" role="img" aria-labelledby="portada-titulo portada-desc">
+  <title id="portada-titulo">Los 7 hábitos de la gente altamente efectiva — Stephen R. Covey</title>
+  <desc id="portada-desc">Portada morada con marco doble dorado, título Los 7 hábitos de la gente altamente efectiva de Stephen R. Covey, sol dorado radiante y escalera ascendente del 1 al 7.</desc>
+
+  <defs>
+    <linearGradient id="bg-exterior" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#602984" />
+      <stop offset="100%" stop-color="#481d66" />
+    </linearGradient>
+
+    <linearGradient id="bg-interior" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#4e226e" />
+      <stop offset="65%" stop-color="#3c1956" />
+      <stop offset="100%" stop-color="#2c1240" />
+    </linearGradient>
+
+    <linearGradient id="sol-dorado" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#edd067" />
+      <stop offset="100%" stop-color="#c39c30" />
+    </linearGradient>
+
+    <linearGradient id="barra-dorada" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8ca60" />
+      <stop offset="55%" stop-color="#d2ac42" />
+      <stop offset="100%" stop-color="#b58d34" />
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo exterior morado con borde sutil bronce -->
+  <rect x="0" y="0" width="460" height="600" rx="18" fill="url(#bg-exterior)" />
+  <rect x="4" y="4" width="452" height="592" rx="16" fill="none" stroke="#b08d57" stroke-width="2" />
+
+  <!-- Marco principal dorado grueso y fondo interior morado profundo -->
+  <rect x="34" y="34" width="392" height="532" rx="16" fill="url(#bg-interior)" stroke="#d4af37" stroke-width="5.5" />
+
+  <!-- Marco interior fino en bronce -->
+  <rect x="52" y="52" width="356" height="496" rx="12" fill="none" stroke="#b08d57" stroke-width="1.6" />
+
+  <!-- Nombre del autor centrado arriba -->
+  <text
+    x="230"
+    y="102"
+    text-anchor="middle"
+    font-family="'Fira Sans', sans-serif"
+    font-weight="800"
+    font-size="25"
+    letter-spacing="1.2"
+    fill="#ffffff"
+  >STEPHEN R. COVEY</text>
+
+  <!-- Línea divisoria dorada bajo el autor -->
+  <line x1="84" y1="118" x2="376" y2="118" stroke="#d4af37" stroke-width="2" />
+
+  <!-- Bloque tipográfico del título -->
+  <g transform="translate(76, 174)">
+    <text
+      x="0"
+      y="0"
+      font-family="'Fira Sans Condensed', 'Fira Sans', sans-serif"
+      font-weight="300"
+      font-size="48"
+      letter-spacing="0.5"
+      fill="#ffffff"
+    >LOS</text>
+
+    <text
+      x="0"
+      y="56"
+      font-family="'Fira Sans', sans-serif"
+      font-weight="800"
+      font-size="55"
+      letter-spacing="-0.8"
+      fill="#d4af37"
+    >7 HÁBITOS</text>
+
+    <text
+      x="0"
+      y="100"
+      font-family="'Fira Sans Condensed', 'Fira Sans', sans-serif"
+      font-weight="300"
+      font-size="44"
+      letter-spacing="0.5"
+      fill="#ffffff"
+    >DE LA</text>
+
+    <text
+      x="0"
+      y="156"
+      font-family="'Fira Sans', sans-serif"
+      font-weight="800"
+      font-size="55"
+      letter-spacing="-0.6"
+      fill="#d4af37"
+    >GENTE</text>
+
+    <text
+      x="0"
+      y="204"
+      font-family="'Fira Sans Condensed', 'Fira Sans', sans-serif"
+      font-weight="300"
+      font-size="46"
+      letter-spacing="0.6"
+      fill="#ffffff"
+    >ALTAMENTE</text>
+
+    <text
+      x="0"
+      y="262"
+      font-family="'Fira Sans', sans-serif"
+      font-weight="800"
+      font-size="55"
+      letter-spacing="-0.6"
+      fill="#d4af37"
+    >EFECTIVA</text>
+  </g>
+
+  <!-- Emblema de sol dorado radiante a la derecha -->
+  <g transform="translate(344, 272)">
+    <!-- Halo exterior -->
+    <circle cx="0" cy="0" r="32" fill="#d4af37" opacity="0.22" />
+    <!-- 8 rayos dorados -->
+    <g stroke="#d4af37" stroke-width="2" stroke-linecap="round">
+      <line x1="0" y1="-34" x2="0" y2="-43" />
+      <line x1="0" y1="34" x2="0" y2="43" />
+      <line x1="-34" y1="0" x2="-43" y2="0" />
+      <line x1="34" y1="0" x2="43" y2="0" />
+      <line x1="-24" y1="-24" x2="-30.5" y2="-30.5" />
+      <line x1="24" y1="-24" x2="30.5" y2="-30.5" />
+      <line x1="-24" y1="24" x2="-30.5" y2="30.5" />
+      <line x1="24" y1="24" x2="30.5" y2="30.5" />
+    </g>
+    <!-- Núcleo solar dorado -->
+    <circle cx="0" cy="0" r="19" fill="url(#sol-dorado)" />
+  </g>
+
+  <!-- Escalera ascendente del 1 al 7 en la parte inferior derecha -->
+  <g>
+    <!-- Barra 1 -->
+    <rect x="228" y="510" width="21" height="22" rx="3" fill="url(#barra-dorada)" />
+    <text x="238.5" y="525" text-anchor="middle" font-family="'Fira Sans', sans-serif" font-weight="800" font-size="12" fill="#382044">1</text>
+
+    <!-- Barra 2 -->
+    <rect x="251" y="497" width="21" height="35" rx="3" fill="url(#barra-dorada)" />
+    <text x="261.5" y="512" text-anchor="middle" font-family="'Fira Sans', sans-serif" font-weight="800" font-size="12" fill="#382044">2</text>
+
+    <!-- Barra 3 -->
+    <rect x="274" y="485" width="21" height="47" rx="3" fill="url(#barra-dorada)" />
+    <text x="284.5" y="500" text-anchor="middle" font-family="'Fira Sans', sans-serif" font-weight="800" font-size="12" fill="#382044">3</text>
+
+    <!-- Barra 4 -->
+    <rect x="297" y="472" width="21" height="60" rx="3" fill="url(#barra-dorada)" />
+    <text x="307.5" y="487" text-anchor="middle" font-family="'Fira Sans', sans-serif" font-weight="800" font-size="12" fill="#382044">4</text>
+
+    <!-- Barra 5 -->
+    <rect x="320" y="460" width="21" height="72" rx="3" fill="url(#barra-dorada)" />
+    <text x="330.5" y="475" text-anchor="middle" font-family="'Fira Sans', sans-serif" font-weight="800" font-size="12" fill="#382044">5</text>
+
+    <!-- Barra 6 -->
+    <rect x="343" y="447" width="21" height="85" rx="3" fill="url(#barra-dorada)" />
+    <text x="353.5" y="462" text-anchor="middle" font-family="'Fira Sans', sans-serif" font-weight="800" font-size="12" fill="#382044">6</text>
+
+    <!-- Barra 7 -->
+    <rect x="366" y="434" width="22" height="98" rx="3" fill="url(#barra-dorada)" />
+    <text x="377" y="449" text-anchor="middle" font-family="'Fira Sans', sans-serif" font-weight="800" font-size="12" fill="#382044">7</text>
+
+    <!-- Línea base dorada -->
+    <line x1="78" y1="533" x2="394" y2="533" stroke="#d4af37" stroke-width="2" />
+  </g>
+</svg>

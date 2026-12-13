@@ -1,0 +1,183 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Red de seguridad global: denegar todo por defecto
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Primitivas globales endurecidas
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Validación estricta del mapa de preferencias de audio y lectura
+    function isValidPreferencias(prefs) {
+      return prefs is map
+        && prefs.keys().hasAll(['vozNombre', 'velocidad', 'leerGuiaAuto'])
+        && prefs.keys().hasOnly(['vozNombre', 'velocidad', 'leerGuiaAuto'])
+        && prefs.vozNombre is string
+        && prefs.vozNombre.size() <= 200
+        && prefs.velocidad is number
+        && prefs.velocidad >= 0.75
+        && prefs.velocidad <= 1.5
+        && prefs.leerGuiaAuto is bool;
+    }
+
+    // Validación de la lista acotada de capítulos completados (máx. 20 IDs)
+    function isValidCapitulosCompletados(lista) {
+      return lista is list
+        && lista.size() <= 20
+        && (lista.size() == 0 || (lista[0] is string && lista[0].size() >= 1 && lista[0].size() <= 40));
+    }
+
+    // Validación de la última posición guardada del reproductor de audio
+    function isValidPosicionAudio(pos) {
+      return pos is map
+        && pos.keys().hasAll(['capituloIndex', 'segmentoIndex'])
+        && pos.keys().hasOnly(['capituloIndex', 'segmentoIndex'])
+        && pos.capituloIndex is int
+        && pos.capituloIndex >= 0
+        && pos.capituloIndex <= 20
+        && pos.segmentoIndex is int
+        && pos.segmentoIndex >= 0
+        && pos.segmentoIndex <= 5000;
+    }
+
+    // Blueprint de validación para UserProfile (reutilizado en create y update)
+    function isValidUserProfile(data, uid) {
+      return data is map
+        && data.keys().hasAll(['uid', 'displayName', 'photoURL', 'email', 'preferencias', 'creadoEn', 'actualizadoEn'])
+        && data.keys().hasOnly(['uid', 'displayName', 'photoURL', 'email', 'preferencias', 'capitulosCompletados', 'ultimoCapituloLeido', 'ultimaPosicionAudio', 'creadoEn', 'actualizadoEn'])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.uid == uid
+        && data.displayName is string
+        && data.displayName.size() <= 120
+        && data.photoURL is string
+        && data.photoURL.size() <= 500
+        && data.email is string
+        && data.email.size() <= 200
+        && isValidPreferencias(data.preferencias)
+        && (!('capitulosCompletados' in data) || isValidCapitulosCompletados(data.capitulosCompletados))
+        && (!('ultimoCapituloLeido' in data) || (data.ultimoCapituloLeido is int && data.ultimoCapituloLeido >= 0 && data.ultimoCapituloLeido <= 20))
+        && (!('ultimaPosicionAudio' in data) || isValidPosicionAudio(data.ultimaPosicionAudio))
+        && data.creadoEn is timestamp
+        && data.actualizadoEn is timestamp;
+    }
+
+    function isValidShortString(val, maxLen) {
+      return val is string && val.size() >= 1 && val.size() <= maxLen;
+    }
+
+    // Blueprint de validación para QuizAttempt (con validación completa de los 6 elementos)
+    function isValidQuizAttempt(data, uid) {
+      return data is map
+        && data.keys().hasAll(['uid', 'puntaje', 'total', 'origen', 'preguntas', 'capitulos', 'creadoEn'])
+        && data.keys().hasOnly(['uid', 'puntaje', 'total', 'origen', 'preguntas', 'capitulos', 'creadoEn'])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.uid == uid
+        && data.puntaje is int
+        && data.puntaje >= 0
+        && data.puntaje <= 6
+        && data.total is int
+        && data.total == 6
+        && data.origen is string
+        && data.origen.size() <= 20
+        && (data.origen == 'gemini' || data.origen == 'respaldo')
+        && data.preguntas is list
+        && data.preguntas.size() == 6
+        && isValidShortString(data.preguntas[0], 300)
+        && isValidShortString(data.preguntas[1], 300)
+        && isValidShortString(data.preguntas[2], 300)
+        && isValidShortString(data.preguntas[3], 300)
+        && isValidShortString(data.preguntas[4], 300)
+        && isValidShortString(data.preguntas[5], 300)
+        && data.capitulos is list
+        && data.capitulos.size() >= 1
+        && data.capitulos.size() <= 6
+        && isValidShortString(data.capitulos[0], 150)
+        && data.creadoEn is timestamp;
+    }
+
+    // Colección privada de perfiles de usuario (PII restringido al propietario)
+    match /users/{uid} {
+      allow get: if isOwner(uid) && isValidId(uid);
+      allow list: if false;
+
+      allow create: if isVerifiedUser()
+        && isValidId(uid)
+        && isOwner(uid)
+        && isValidUserProfile(incoming(), uid)
+        && incoming().creadoEn == request.time
+        && incoming().actualizadoEn == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(uid)
+        && isOwner(uid)
+        && isValidUserProfile(incoming(), uid)
+        && incoming().uid == existing().uid
+        && incoming().creadoEn == existing().creadoEn
+        && incoming().actualizadoEn == request.time
+        && (
+          // Acción 1: actualizar preferencias de voz, velocidad y lectura automática del guía
+          incoming().diff(existing()).affectedKeys().hasOnly(['preferencias', 'actualizadoEn'])
+          ||
+          // Acción 2: sincronizar perfil de Google al iniciar sesión
+          incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoURL', 'email', 'actualizadoEn'])
+          ||
+          // Acción 3: guardar avance de capítulos completados, último capítulo leído o posición de audio
+          incoming().diff(existing()).affectedKeys().hasOnly(['capitulosCompletados', 'ultimoCapituloLeido', 'ultimaPosicionAudio', 'actualizadoEn'])
+        );
+
+      // Cada usuario solo puede eliminar su propio documento de cuenta
+      allow delete: if isVerifiedUser() && isValidId(uid) && isOwner(uid);
+
+      // Subcolección de intentos de cuestionario del usuario
+      match /intentos/{intentoId} {
+        allow get: if isOwner(uid) && isValidId(uid) && isValidId(intentoId);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isValidId(uid)
+          && isValidId(intentoId)
+          && isOwner(uid)
+          && isValidQuizAttempt(incoming(), uid)
+          && incoming().creadoEn == request.time
+          && exists(/databases/$(database)/documents/users/$(uid));
+
+        // Los intentos de cuestionario son registros históricos inmutables
+        allow update: if false;
+
+        // Cada usuario puede eliminar sus propios intentos al borrar su cuenta
+        allow delete: if isVerifiedUser()
+          && isValidId(uid)
+          && isValidId(intentoId)
+          && isOwner(uid)
+          && exists(/databases/$(database)/documents/users/$(uid));
+      }
+    }
+  }
+}

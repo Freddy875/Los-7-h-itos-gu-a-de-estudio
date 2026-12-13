@@ -1,0 +1,6 @@
+{
+  "name": "Los 7 Hábitos — Guía de Estudio",
+  "description": "Aplicación interactiva en español (México) para estudiar 'Los 7 hábitos de la gente altamente efectiva' de Stephen R. Covey con cuestionarios dinámicos, narración en voz alta y guía con Gemini.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Fira Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-condensed: "Fira Sans Condensed", "Fira Sans", sans-serif;
+
+  --color-morado-fondo: #7b3fa0;
+  --color-morado-tarjeta: #5f2d79;
+  --color-morado-profundo: #382044;
+  --color-morado-texto-dorado: #3b2147;
+  --color-dorado: #d4af37;
+  --color-dorado-hover: #e6c85c;
+  --color-bronce: #b08d57;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #7b3fa0;
+    color: #ffffff;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #7b3fa0;
+    color: #ffffff;
+  }
+
+  /* Foco visible de alto contraste para accesibilidad por teclado */
+  :focus-visible {
+    outline: 3px solid #e6c85c;
+    outline-offset: 2px;
+  }
+}
+
+/* Tarjeta editorial principal del sistema de diseño */
+.tarjeta-habito {
+  background-color: #5f2d79;
+  border: 2px solid #b08d57;
+  border-radius: 15px;
+  box-shadow: 0 10px 24px rgba(24, 10, 34, 0.28);
+}
+
+/* Cita textual con fondo profundo, borde dorado y sombra sólida desplazada */
+.cita-covey {
+  background-color: #382044;
+  border: 2px solid #d4af37;
+  border-radius: 12px;
+  box-shadow: 6px 6px 0px #d4af37;
+  padding: 1.15rem 1.35rem;
+}
+
+/* Lista numerada sobre fondo dorado con círculos morados */
+.lista-numerada-dorada {
+  background-color: #d4af37;
+  color: #3b2147;
+  border-radius: 12px;
+  border: 2px solid #b08d57;
+  padding: 1.15rem 1.25rem;
+}
+
+/* Viñeta en rombo dorado */
+.rombo-dorado {
+  width: 9px;
+  height: 9px;
+  background-color: #d4af37;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+  margin-top: 0.55rem;
+}
+
+/* Resaltado de bloque en lectura de audio */
+.bloque-leyendo {
+  background-color: rgba(212, 175, 55, 0.22);
+  outline: 2px solid #d4af37;
+  outline-offset: 4px;
+  border-radius: 10px;
+}
+
+/* Respeto estricto a prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
